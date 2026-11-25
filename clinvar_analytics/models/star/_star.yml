@@ -1,58 +1,67 @@
+
 version: 2
 
 models:
   - name: star_dim_variant
     columns:
       - name: variant_key
-        tests: [unique, not_null]
+        tests:
+          - unique
+          - not_null
 
   - name: star_dim_population
     columns:
       - name: population_key
-        tests: [unique, not_null]
+        tests:
+          - unique
+          - not_null
 
   - name: star_dim_genes
     columns:
       - name: gene_key
-        tests: [unique, not_null]
+        tests:
+          - unique
+          - not_null
 
   - name: star_dim_conditions
     columns:
       - name: condition_key
-        tests: [unique, not_null]
-
-  - name: star_dim_build
-    columns:
-      - name: build_key
-        tests: [unique, not_null]
+        tests:
+          - unique
+          - not_null
 
   - name: star_fact_allele_frequency
     columns:
       - name: fact_key
-        tests: [unique, not_null]
+        tests:
+          - unique
+          - not_null
+
       - name: variant_key
         tests:
           - not_null
           - relationships:
-              to: ref('star_dim_variant')
-              field: variant_key
+              arguments:
+                to: ref('star_dim_variant')
+                field: variant_key
+
       - name: population_key
         tests:
           - relationships:
-              to: ref('star_dim_population')
-              field: population_key
-      - name: build_key
-        tests:
-          - relationships:
-              to: ref('star_dim_build')
-              field: build_key
+              arguments:
+                to: ref('star_dim_population')
+                field: population_key
+
       - name: gene_key
         tests:
           - relationships:
-              to: ref('star_dim_genes')
-              field: gene_key
+              arguments:
+                to: ref('star_dim_genes')
+                field: gene_key
+
       - name: condition_key
         tests:
           - relationships:
-              to: ref('star_dim_conditions')
-              field: condition_key
+              arguments:
+                to: ref('star_dim_conditions')
+                field: condition_key

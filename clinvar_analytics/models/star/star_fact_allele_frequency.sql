@@ -9,14 +9,21 @@
 ) }}
 
 WITH vg AS (
-    SELECT variant_key, MIN(gene_key) AS gene_key
-    FROM {{ ref('fact_variant_genes') }}
-    GROUP BY variant_key
+    SELECT
+        clinvar_id,
+        MIN(MD5(gene_id::TEXT)) AS gene_key
+    FROM {{ ref('stg_variant_genes') }}
+    WHERE gene_id IS NOT NULL
+    GROUP BY clinvar_id
 ),
 vc AS (
-    SELECT variant_key, MIN(condition_key) AS condition_key
-    FROM {{ ref('fact_variant_conditions') }}
-    GROUP BY variant_key
+    SELECT
+        clinvar_id,
+        MIN(MD5(TRIM(condition_name))) AS condition_key
+    FROM {{ ref('stg_variant_conditions') }}
+    WHERE condition_name IS NOT NULL
+      AND TRIM(condition_name) <> ''
+    GROUP BY clinvar_id
 )
 
 SELECT
@@ -32,5 +39,6 @@ SELECT
     f.allele,
     f.allele_count
 FROM {{ ref('fact_alfa_frequencies') }} f
-LEFT JOIN vg ON vg.variant_key = f.variant_key
-LEFT JOIN vc ON vc.variant_key = f.variant_key
+JOIN {{ ref('star_dim_variant') }} v ON v.variant_key = f.variant_key
+LEFT JOIN vg ON vg.clinvar_id = v.clinvar_id
+LEFT JOIN vc ON vc.clinvar_id = v.clinvar_id

@@ -20,15 +20,17 @@ models:
   clinvar_analytics:
     staging:
       +materialized: view
+
     intermediate:
       +materialized: view
+
     core:
       +materialized: table
       +schema: core
+
     marts:
       +materialized: table
-models:
-  clinvar_analytics:
+
     star:
       +schema: star
       +materialized: table
