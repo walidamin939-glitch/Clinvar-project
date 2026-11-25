@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinVar Interactive Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+        h1 { color: #12345a; }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        a {
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>ClinVar Interactive Dashboard</h1>
+    <p>Interactive visualizations based on the ClinVar Star Schema.</p>
+
+    <div class="card">
+        <a href="visualizations/01_clinical_significance.html">01 - Clinical Significance</a>
+    </div>
+    <div class="card">
+        <a href="visualizations/02_variant_types.html">02 - Variant Types</a>
+    </div>
+    <div class="card">
+        <a href="visualizations/03_review_status.html">03 - Review Status</a>
+    </div>
+    <div class="card">
+        <a href="visualizations/04_top_genes.html">04 - Top 15 Genes</a>
+    </div>
+</body>
+</html>
