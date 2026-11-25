@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: genetic_variants
+    database: "Graduation db"
+    schema: genetic_variants
+
+    tables:
+      - name: clinvar_variants
+      - name: genes
+      - name: alfa_frequencies
+      - name: gene_genomic_locations
+      - name: gene_mim
+      - name: populations
+      - name: variant_conditions
+      - name: variant_genes
+      - name: pipeline_queue
+      - name: pipeline_events
+      - name: pipeline_state
+      - name: sensor_alerts
+      - name: sensor_readings
