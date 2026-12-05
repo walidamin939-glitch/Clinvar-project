@@ -1,7 +1,15 @@
+
 # Environment variables
 .env
 .env.*
 !.env.example
+
+# Credentials and secrets
+secrets/
+credentials/
+*.pem
+*.key
+profiles.yml
 
 # Python
 __pycache__/
@@ -15,6 +23,12 @@ dbt/target/
 dbt/logs/
 dbt/dbt_packages/
 dbt/.user.yml
+
+# Database files
+*.dump
+*.backup
+*.sqlite
+*.db
 
 # IDE
 .vscode/
