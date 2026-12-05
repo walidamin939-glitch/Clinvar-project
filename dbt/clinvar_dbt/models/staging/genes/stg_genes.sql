@@ -1,0 +1,20 @@
+SELECT
+    gene_id,
+    TRIM(gene_symbol) AS gene_symbol,
+    description,
+    status,
+    currentid,
+    chromosome,
+    geneticsource,
+    map_location,
+    otheraliases,
+    otherdesignations,
+    nomenclaturesymbol,
+    nomenclaturename,
+    nomenclaturestatus,
+    mim,
+    geneweight,
+    summary,
+    organism,
+    raw_gene_json
+FROM {{ source('clinvar', 'genes') }}

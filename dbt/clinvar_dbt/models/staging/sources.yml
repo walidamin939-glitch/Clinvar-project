@@ -1,0 +1,24 @@
+
+version: 2
+
+sources:
+  - name: clinvar
+    description: "Raw ClinVar data stored in PostgreSQL"
+    schema: genetic_variants
+
+    tables:
+      - name: clinvar_variants
+
+      - name: genes
+
+      - name: variant_genes
+
+      - name: variant_conditions
+
+      - name: alfa_frequencies
+
+      - name: populations
+
+      - name: gene_genomic_locations
+
+      - name: gene_mim

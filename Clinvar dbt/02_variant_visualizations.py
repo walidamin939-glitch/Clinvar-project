@@ -110,38 +110,9 @@ fig2.update_layout(template="plotly_white")
 
 fig2.write_html(output_dir / "02_variant_types.html")
 
-# =====================================
-# 6. Review Status
-# =====================================
-
-review_counts = (
-    variants["review_status"]
-    .fillna("Unknown")
-    .value_counts()
-    .reset_index()
-)
-
-review_counts.columns = ["Review Status", "Count"]
-
-fig3 = px.bar(
-    review_counts,
-    x="Count",
-    y="Review Status",
-    orientation="h",
-    title="Distribution of Review Status",
-    text="Count"
-)
-
-fig3.update_layout(
-    template="plotly_white",
-    xaxis_title="Number of Variants",
-    yaxis_title="Review Status"
-)
-
-fig3.write_html(output_dir / "03_review_status.html")
 
 # =====================================
-# 7. Top 15 Genes by Variant Count
+# 6. Top 15 Genes by Variant Count
 # =====================================
 
 gene_counts = (

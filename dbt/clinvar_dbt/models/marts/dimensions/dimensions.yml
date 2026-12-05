@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: dim_variants
+    description: "Core ClinVar variant dimension, one row per variant"
+    columns:
+      - name: clinvar_id
+        tests: [unique, not_null]
+      - name: accession
+        tests: [unique]
+      - name: variant_type
+        tests: [not_null]
+      - name: chromosome
+        tests: [not_null]
