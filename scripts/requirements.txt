@@ -1,0 +1,5 @@
+mssql-python
+requests
+python-dotenv
+jupyter
+ipykernel
